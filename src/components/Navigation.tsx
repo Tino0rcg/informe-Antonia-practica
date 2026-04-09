@@ -12,6 +12,7 @@ import { Menu, Home, BookOpen, Info, Building2, Briefcase } from "lucide-react"
 
 const routes = [
   { label: "Portada", href: "/", icon: Home },
+  { label: "Índice", href: "/sections/indice", icon: BookOpen },
   { label: "Resumen", href: "/sections/resumen", icon: BookOpen },
   { label: "Introducción", href: "/sections/introduccion", icon: Info },
   { label: "Capítulo 1: IDOM", href: "/sections/capitulo-1", icon: Building2 },
@@ -50,7 +51,12 @@ export function Navigation() {
           ))}
         </nav>
       </ScrollArea>
-      <div className="p-4 border-t">
+      <div className="p-4 border-t space-y-4">
+        <Button asChild variant="outline" className="w-full font-headline justify-center gap-2 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground print:hidden">
+          <Link href="/exportar-pdf" target="_blank">
+            Descargar PDF
+          </Link>
+        </Button>
         <p className="text-[10px] text-muted-foreground text-center">© 2024 Proyecto de Práctica</p>
       </div>
     </div>
@@ -58,11 +64,11 @@ export function Navigation() {
 
   return (
     <>
-      <div className="hidden md:block fixed left-0 top-0 bottom-0 w-64 z-40">
+      <div className="hidden md:block fixed left-0 top-0 bottom-0 w-64 z-40 print:hidden">
         <SidebarContent />
       </div>
 
-      <div className="md:hidden fixed top-4 left-4 z-50">
+      <div className="md:hidden fixed top-4 left-4 z-50 print:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="outline" size="icon" className="bg-background shadow-lg border-primary/20">

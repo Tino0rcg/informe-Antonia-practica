@@ -5,19 +5,19 @@
 
 @layer base {
   :root {
-    --background: 210 16% 95%; /* #EFF1F4 */
-    --foreground: 217 34% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 217 34% 15%;
+    --background: 0 0% 100%; /* White */
+    --foreground: 0 0% 15%; /* Dark charcoal */
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 217 34% 15%;
-    --primary: 217 34% 28%; /* #2E415E */
-    --primary-foreground: 210 16% 98%;
-    --secondary: 210 16% 90%;
-    --secondary-foreground: 217 34% 28%;
-    --muted: 210 16% 85%;
-    --muted-foreground: 217 15% 45%;
-    --accent: 193 72% 50%; /* #26B2DB */
+    --popover-foreground: 0 0% 15%;
+    --primary: 0 0% 15%; /* #262626 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 15%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 244 94% 32%; /* #10059F */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -43,4 +43,73 @@
   body {
     @apply bg-background text-foreground;
   }
+  p {
+    text-align: justify !important;
+  }
 }
+
+@layer utilities {
+  .drop-cap::first-letter {
+    float: left;
+    font-size: 4.8rem;
+    line-height: 4.2rem;
+    padding-top: 0.1rem;
+    padding-right: 0.8rem;
+    padding-left: 0rem;
+    color: hsl(244 94% 32%); /* #10059F */
+    font-family: var(--font-headline);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .drop-cap::first-letter {
+    float: left;
+    font-size: 4.8rem;
+    line-height: 4.2rem;
+    padding-top: 0.1rem;
+    padding-right: 0.8rem;
+    padding-left: 0rem;
+    color: hsl(244 94% 32%); /* #10059F */
+    font-family: var(--font-headline);
+    font-weight: 700;
+  }
+}
+
+@media print {
+  html {
+    font-size: 12.5px !important; /* Fuerte reducción editorial para forzar abundante espacio negativo inferior y elegancia, absorbiendo los 40mm de padding bottom */
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body {
+    background: white !important;
+  }
+  /* Neutralizar la Navigation bar y los paddings de main para el export */
+  nav, header[role="banner"] { 
+    display: none !important; 
+  }
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    max-width: none !important;
+    background: white !important;
+    display: block !important;
+  }
+  div.min-h-screen {
+    min-height: auto !important;
+    display: block !important;
+  }
+  /* Prevenir saltos indeseados en flex/grid */
+  p, h1, h2, h3, h4, figure {
+    break-inside: avoid;
+  }
+}
+
