@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "charla-idom",
+      "description": "Charla de IDOM en la universidad",
+      "imageUrl": "https://picsum.photos/seed/arch1/1200/800",
+      "imageHint": "architecture lecture"
+    },
+    {
+      "id": "metro-santiago",
+      "description": "Estación de Metro de Santiago",
+      "imageUrl": "https://picsum.photos/seed/metro1/1200/800",
+      "imageHint": "metro station"
+    },
+    {
+      "id": "idom-office",
+      "description": "Oficinas de IDOM en Santiago",
+      "imageUrl": "https://picsum.photos/seed/idom/1200/800",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "stadium-project",
+      "description": "Estadio San Carlos de Apoquindo proyecto",
+      "imageUrl": "https://picsum.photos/seed/stadium/1200/800",
+      "imageHint": "stadium architecture"
+    },
+    {
+      "id": "linea-6",
+      "description": "Línea 6 del Metro de Santiago",
+      "imageUrl": "https://picsum.photos/seed/line6/1200/800",
+      "imageHint": "subway architecture"
+    },
+    {
+      "id": "pda-diagram",
+      "description": "Diagrama de Puertas de Andén",
+      "imageUrl": "https://picsum.photos/seed/pda/1200/800",
+      "imageHint": "technical drawing"
+    },
+    {
+      "id": "linea-1-map",
+      "description": "Mapa tramos Línea 1",
+      "imageUrl": "https://picsum.photos/seed/mapL1/1200/800",
+      "imageHint": "subway map"
+    }
+  ]
 }
